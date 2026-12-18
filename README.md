@@ -4,7 +4,9 @@ A full-stack portfolio and content-management system built with Next.js, React, 
 
 The public website uses the atmospheric **Northern Signal** design system. The private **Signal Control** workspace manages projects, media, publishing state, and contact messages without editing source files.
 
-**Live website:** [romanshrestha.info](https://romanshrestha.info)
+**Live website:** [www.roman-shrestha.info](https://www.roman-shrestha.info)
+
+For AI-assisted work, start with [AGENTS.md](AGENTS.md) and the [code map](docs/code-map.md).
 
 ## Contents
 
@@ -33,7 +35,7 @@ This repository contains two connected experiences:
 - Full-screen, image-led hero
 - Selected project presentations
 - Additional project archive
-- Project case-study modal
+- Dedicated project case studies at `/projects/[slug]`
 - About and capabilities sections
 - Responsive light and dark themes
 - Contact form
@@ -470,6 +472,7 @@ Hiding admin buttons is not treated as authorization. Permission checks happen a
 | Command | Purpose |
 |---|---|
 | `npm run dev` | Start Next.js development mode |
+| `npm test` | Run the Vitest suite |
 | `npm run typecheck` | Run TypeScript without emitting files |
 | `npm run build` | Create and verify the production build |
 | `npm start` | Start the production server |
@@ -498,7 +501,7 @@ The application requires a Next.js server runtime. Static GitHub Pages hosting c
 3. Add the Supabase, admin, and Resend environment variables.
 4. Deploy.
 5. Test `/admin/login`, project publishing, media upload, and contact submission.
-6. Add `romanshrestha.info` under project domains.
+6. Add `www.roman-shrestha.info` under project domains.
 7. Follow Vercel’s DNS instructions.
 
 Add these variables to the deployment environment:
@@ -637,6 +640,8 @@ portfolio/
 
 ## Future improvements
 
+These are optional ideas. Only implement an item when requested, after checking what already exists.
+
 - Draft project preview
 - Structured case-study blocks
 - Autosave and unsaved-change protection
@@ -654,7 +659,7 @@ This portfolio and its content are maintained by Roman Shrestha. Project source 
 
 ## Contact
 
-- Website: [romanshrestha.info](https://www.romanshrestha.info)
+- Website: [www.roman-shrestha.info](https://www.roman-shrestha.info)
 - GitHub: [github.com/romanshrestha20](https://github.com/romanshrestha20)
 - LinkedIn: [linkedin.com/in/romanshrr](https://www.linkedin.com/in/romanshrr/)
 - Email: [stha.roman20@outlook.com](mailto:stha.roman20@outlook.com)
