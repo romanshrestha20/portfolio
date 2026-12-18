@@ -3,10 +3,10 @@
 import { motion } from "framer-motion";
 
 const capabilities = [
-  { number: "01", title: "Frontend", copy: "Interfaces with readable hierarchy, responsive behavior, and purposeful interaction.", tools: ["React", "JavaScript", "Tailwind", "Framer Motion"] },
-  { number: "02", title: "Backend", copy: "Structured application logic for authentication, records, APIs, and real product states.", tools: ["Django", "Python", "Express", "Prisma"] },
-  { number: "03", title: "Mobile", copy: "Service flows and reusable interfaces designed for smaller screens and mobile context.", tools: ["Expo", "React Native", "Kotlin", "Jetpack Compose"] },
-  { number: "04", title: "Workflow", copy: "Practical iteration through version control, debugging, API integration, and team delivery.", tools: ["Git", "GitHub", "Linux", "REST APIs"] },
+  { number: "01", title: "Frontend", copy: "I build responsive layouts and interactive forms, including the project previews on this site.", tools: ["React", "Next.js", "TypeScript", "Tailwind CSS"] },
+  { number: "02", title: "Backend", copy: "I build APIs, check who can access each record and store application data in PostgreSQL.", tools: ["Node.js", "Express", "PostgreSQL", "Prisma"] },
+  { number: "03", title: "Mobile", copy: "I build Android booking screens and connect them to account and notification services.", tools: ["Expo", "React Native", "Kotlin", "Jetpack Compose"] },
+  { number: "04", title: "Testing and delivery", copy: "I test application logic with Vitest and check complete user journeys in the browser with Playwright.", tools: ["Vitest", "Playwright", "Git", "GitHub"] },
 ];
 
 export default function Skills() {
@@ -16,8 +16,8 @@ export default function Skills() {
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <p className="signal-kicker">03 / Systems capability index</p>
-            <h2 className="mt-5 text-6xl leading-[.88] tracking-[-.065em] text-signal-text sm:text-8xl">Field<br /><em className="text-signal">equipment.</em></h2>
-            <p className="mt-6 max-w-sm text-base leading-7 text-signal-muted">A compact view of what I use—and the kind of problems I use it for.</p>
+            <h2 className="mt-5 text-6xl leading-[.88] tracking-[-.065em] text-signal-text sm:text-8xl lg:text-[min(5.7vw,6rem)]">Technical<br /><em className="text-signal">skills.</em></h2>
+            <p className="mt-6 max-w-sm text-base leading-7 text-signal-muted">Here’s how I use these tools across my projects.</p>
           </div>
 
           <div className="border-t border-signal-line lg:col-span-7 lg:col-start-6">

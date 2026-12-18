@@ -69,7 +69,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             {details.name} / Portfolio
           </Link>
           <Link href="/#projects" className="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[.16em] text-signal-muted transition hover:text-signal">
-            <ArrowLeft className="h-4 w-4" /> Back to work
+            <ArrowLeft className="h-4 w-4" /> Back to projects
           </Link>
         </div>
       </header>
@@ -133,7 +133,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         {related.length > 0 && (
           <section className="border-t border-signal-line px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
             <div className="mx-auto max-w-[1600px]">
-              <p className="signal-kicker mb-6">Continue through the archive</p>
+              <p className="signal-kicker mb-6">Explore more projects</p>
               <div className="border-t border-signal-line">
                 {related.map((item) => (
                   <Link key={item.id} href={`/projects/${item.slug ?? item.id}`} className="group grid gap-2 border-b border-signal-line py-6 transition hover:pl-3 sm:grid-cols-[1fr_1fr_auto] sm:items-center">

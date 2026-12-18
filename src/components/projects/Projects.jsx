@@ -18,10 +18,10 @@ export default function Projects({ projects }) {
       <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12">
         <div className="mb-16 grid gap-7 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
-            <p className="signal-kicker">01 / Timeline monitor / selected work</p>
-            <h2 className="mt-5 text-[clamp(3.8rem,9vw,8.5rem)] leading-[.82] tracking-[-.075em] text-signal-text">Recorded<br /><em className="text-signal">transmissions.</em></h2>
+            <p className="signal-kicker">01 / Signal archive</p>
+            <h2 className="mt-5 text-[clamp(3.8rem,9vw,8.5rem)] leading-[.82] tracking-[-.075em] text-signal-text">Selected<br /><em className="text-signal">projects.</em></h2>
           </div>
-          <p className="max-w-md text-sm leading-7 text-signal-muted lg:col-span-4 lg:pb-2">Three product builds where interface, backend logic, and real user flows had to resolve into one dependable system.</p>
+          <p className="max-w-md text-sm leading-7 text-signal-muted lg:col-span-4 lg:pb-2">Try a project with sample data, or read a case study to see how I built it.</p>
         </div>
 
         <div>
@@ -41,7 +41,7 @@ export default function Projects({ projects }) {
 
         {archive.length > 0 && (
           <div className="mt-20">
-            <p className="signal-kicker mb-6">More from the studio</p>
+            <p className="signal-kicker mb-6">More projects</p>
             <div className="border-t border-signal-line">
               {archive.map((project) => (
                 <div key={project.id} className="flex flex-col items-start gap-4 border-b border-signal-line py-6 md:flex-row md:items-center">
