@@ -9,9 +9,9 @@ import DarkModeToggle from "../DarkModeToggle";
 import HamburgerMenu from "../HamburgerMenu";
 
 const links = [
-  { label: "Work", href: "#projects" },
+  { label: "Projects", href: "#projects" },
   { label: "About", href: "#about" },
-  { label: "Capabilities", href: "#skills" },
+  { label: "Skills", href: "#skills" },
   { label: "Contact", href: "#contact" },
 ];
 
