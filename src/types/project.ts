@@ -13,7 +13,16 @@ export type Project = {
   tags: string[];
   links: { live?: string; code?: string };
   facts: ProjectFact[];
-  caseStudy: { kicker: string; headline: string; sections: string[] };
+  caseStudy: {
+    kicker: string;
+    headline: string;
+    sections: string[];
+    headings?: string[];
+    demo?: string;
+    stage?: string;
+    gallery?: { url: string; caption: string; kind: "Screenshot" | "Architecture" }[];
+    metrics?: { result: string; evidence: string }[];
+  };
   featured?: boolean;
   status?: "draft" | "published";
   displayOrder?: number;

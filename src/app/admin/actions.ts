@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { projectPayload } from "@/lib/project-form";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/auth";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
@@ -14,14 +15,6 @@ const webUrl = z.string().trim().url().max(300).refine((value) => {
   const protocol = new URL(value).protocol;
   return protocol === "http:" || protocol === "https:";
 }, "Use an http or https URL");
-const projectSchema = z.object({
-  id: text, name: text, slug: text.regex(/^[a-z0-9-]+$/), issue: text, dek: text,
-  image: text, tags: text, role: text, focus: text, format: text,
-  kicker: text, headline: text, sections: text,
-  liveUrl: z.string(), codeUrl: z.string(), status: z.enum(["draft", "published"]),
-  featured: z.boolean(), displayOrder: z.coerce.number().int().min(0),
-});
-
 export type SaveProjectState = { status: "idle" | "success" | "error"; message?: string };
 export type SavePersonalDetailsState = { status: "idle" | "success" | "error"; message?: string };
 export type RestorePersonalDetailsState = { status: "idle" | "success" | "error"; message?: string };
@@ -56,13 +49,14 @@ export async function savePersonalDetails(
     const db = createSupabaseAdminClient();
     if (!db) return { status: "error", message: "Supabase is not configured." };
 
-    const { data: current } = await db.from("site_settings").select("content").eq("id", "main").maybeSingle();
+    const { data: current, error: settingsError } = await db.from("site_settings").select("content").eq("id", "main").maybeSingle();
+    if (settingsError) return { status: "error", message: "Could not read the current site settings." };
     const content = current?.content && typeof current.content === "object" && !Array.isArray(current.content)
       ? current.content as Record<string, unknown>
       : {};
     const { error } = await db.from("site_settings").upsert({
       id: "main",
-      content: { ...content, personalDetails: details },
+      content: { ...content, personalDetails: details, personalCopyVersion: 1 },
       updated_at: new Date().toISOString(),
     });
     if (error) return { status: "error", message: error.message };
@@ -88,7 +82,7 @@ export async function restorePersonalDetails(
     const db = createSupabaseAdminClient();
     if (!db) return { status: "error", message: "Supabase is not configured." };
 
-    const [{ data: version, error: versionError }, { data: current }] = await Promise.all([
+    const [{ data: version, error: versionError }, { data: current, error: settingsError }] = await Promise.all([
       db.from("personal_details_history").select("details").eq("id", versionId).maybeSingle(),
       db.from("site_settings").select("content").eq("id", "main").maybeSingle(),
     ]);
@@ -97,12 +91,13 @@ export async function restorePersonalDetails(
     }
 
     const details = personalDetailsSchema.parse(version.details) as PersonalDetails;
+    if (settingsError) return { status: "error", message: "Could not read the current site settings." };
     const content = current?.content && typeof current.content === "object" && !Array.isArray(current.content)
       ? current.content as Record<string, unknown>
       : {};
     const { error } = await db.from("site_settings").upsert({
       id: "main",
-      content: { ...content, personalDetails: details },
+      content: { ...content, personalDetails: details, personalCopyVersion: 1 },
       updated_at: new Date().toISOString(),
     });
     if (error) return { status: "error", message: error.message };
@@ -118,27 +113,21 @@ export async function restorePersonalDetails(
 export async function saveProject(_previousState: SaveProjectState, formData: FormData): Promise<SaveProjectState> {
   try {
     await requireAdmin();
-    const parsed = projectSchema.parse({
-      ...Object.fromEntries(formData),
-      featured: formData.get("featured") === "on",
-    });
+    const payload = { ...projectPayload(formData), updated_at: new Date().toISOString() };
     const db = createSupabaseAdminClient();
     if (!db) return { status: "error", message: "Supabase is not configured." };
-    const payload = {
-      id: parsed.id, name: parsed.name, slug: parsed.slug, issue: parsed.issue, dek: parsed.dek, image: parsed.image,
-      tags: parsed.tags.split(",").map((item) => item.trim()).filter(Boolean),
-      links: { ...(parsed.liveUrl && { live: parsed.liveUrl }), ...(parsed.codeUrl && { code: parsed.codeUrl }) },
-      facts: [{ label: "Role", value: parsed.role }, { label: "Focus", value: parsed.focus }, { label: "Format", value: parsed.format }],
-      case_study: { kicker: parsed.kicker, headline: parsed.headline, sections: parsed.sections.split("\n").map((item) => item.trim()).filter(Boolean) },
-      status: parsed.status, featured: parsed.featured, display_order: parsed.displayOrder, updated_at: new Date().toISOString(),
-    };
-    const { error } = await db.from("projects").upsert(payload);
+    const existingId = formData.get("existingId");
+    if (existingId && existingId !== payload.id) return { status: "error", message: "Project IDs cannot change." };
+    const { error } = existingId
+      ? await db.from("projects").update(payload).eq("id", payload.id).select("id").single()
+      : await db.from("projects").insert(payload);
     if (error) return { status: "error", message: error.message };
     revalidatePath("/"); revalidatePath("/admin/projects");
     return { status: "success" };
   } catch (error) {
     if (error instanceof z.ZodError) {
-      return { status: "error", message: "Check the required fields and use a lowercase, hyphenated slug." };
+      const issue = error.issues[0];
+      return { status: "error", message: `Check ${issue.path.join(" / ")}. ${issue.message}` };
     }
     return { status: "error", message: error instanceof Error ? error.message : "The project could not be saved." };
   }
@@ -209,9 +198,9 @@ export async function seedProjects() {
   const rows = fallbackProjects.map((project, index) => ({
     id: project.id, name: project.name, slug: project.id, issue: project.issue, dek: project.dek,
     image: project.image, tags: project.tags, links: project.links, facts: project.facts,
-    case_study: project.caseStudy, featured: index < 3, status: "published", display_order: index,
+    case_study: project.caseStudy, featured: project.featured ?? false, status: "draft", display_order: project.displayOrder ?? index,
   }));
-  const { error } = await db.from("projects").upsert(rows);
+  const { error } = await db.from("projects").insert(rows);
   if (error) throw new Error(error.message);
   revalidatePath("/"); revalidatePath("/admin"); revalidatePath("/admin/projects");
 }

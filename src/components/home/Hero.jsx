@@ -14,10 +14,10 @@ export default function Hero({
   profileImageAlt = "Roman Shrestha",
   resumeUrl = "https://tinyurl.com/ycyjhkbk",
   name = "Roman Shrestha",
-  role = "Software Engineer",
+  role = "Full-Stack Software Developer",
   location = "Helsinki, Finland",
-  availability = "Open to internships",
-  intro = "I use React, TypeScript and Kotlin to build tools for job seekers, local communities and service providers.",
+  availability = "Open to internships and junior developer roles",
+  intro = "I build job search and booking tools with React, Next.js, TypeScript and Kotlin. My current focus is backend development and AI integration.",
 }) {
   const reduceMotion = useReducedMotion();
 
@@ -46,13 +46,14 @@ export default function Hero({
           <motion.p variants={reveal} className="mt-7 max-w-xl text-sm leading-7 text-signal-muted sm:text-base">
             {intro}
           </motion.p>
-          <motion.div variants={reveal} className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <motion.div variants={reveal} className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <a href="#projects" className="signal-button signal-button-primary">
               Explore projects <ArrowDownRight className="h-4 w-4" />
             </a>
             <a href={resumeUrl} target="_blank" rel="noreferrer" className="signal-button">
               View CV <ArrowUpRight className="h-4 w-4" />
             </a>
+            <a href="#contact" className="signal-button">Get in touch</a>
           </motion.div>
         </motion.div>
 

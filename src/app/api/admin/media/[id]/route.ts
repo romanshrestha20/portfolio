@@ -65,16 +65,26 @@ export async function DELETE(_request: Request, context: { params: Promise<{ id:
     );
   }
 
-  const { data: projectUsingAsset } = await db
+  const { data: projectUsingAsset, error: usageError } = await db
     .from("projects")
     .select("id,name")
     .eq("image", asset.public_url)
     .limit(1)
     .maybeSingle();
 
-  if (projectUsingAsset) {
+  const { data: galleryUse, error: galleryError } = await db
+    .from("projects")
+    .select("id,name")
+    .contains("case_study", { gallery: [{ url: asset.public_url }] })
+    .limit(1)
+    .maybeSingle();
+  if (usageError || galleryError) {
+    return NextResponse.json({ error: "Could not check project image usage." }, { status: 500 });
+  }
+  const inUse = projectUsingAsset ?? galleryUse;
+  if (inUse) {
     return NextResponse.json(
-      { error: `This image is used by ${projectUsingAsset.name}. Replace that project image before deleting it.` },
+      { error: `This image is used by ${inUse.name}. Replace that project image before deleting it.` },
       { status: 409 }
     );
   }

@@ -68,3 +68,14 @@ describe("personal site settings", () => {
     });
   });
 });
+
+it("updates exact legacy defaults without overwriting custom personal copy", () => {
+  const details = normalizePersonalDetails({ role: "Software Engineer", availability: "Available in June", aboutIntro: "I build APIs." });
+  expect(details.role).toBe(DEFAULT_PERSONAL_DETAILS.role);
+  expect(details.availability).toBe("Available in June");
+  expect(details.aboutIntro).toBe("I build APIs.");
+});
+
+it("preserves explicit choices when saving or restoring earlier wording", () => {
+  expect(normalizePersonalDetails({ role: "Software Engineer" }, false).role).toBe("Software Engineer");
+});
