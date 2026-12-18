@@ -13,7 +13,8 @@ Use the section relevant to the task. The current source defines behavior. If do
 
 - For a portrait, CV or personal detail, trace the prop from the homepage through `src/lib/site-settings.ts`. A component default may be overridden by saved settings. If the task is a content change, identify the existing CMS control first.
 - For project cards and details, inspect `src/lib/projects.ts`. The server maps database rows to the application model. Public queries filter for published rows. Keep the all-projects query confined to authorized contexts.
-- The list uses bundled projects when Supabase is unavailable, the query fails or it returns no rows. The slug lookup can also return bundled content when a row is missing. Check both paths before claiming that unpublishing a project hides it. Keep private data out of bundled content.
+- Bundled projects are used only without a configured database. Missing published matches and query failures never fall back to bundled records. Standalone demos contain sample data only.
+- See `src/lib/project-content.ts` for grouping and demo mapping, `src/lib/project-form.ts` for save validation and `StudyContent.tsx` for shared preview and public rendering. Optional fields remain in the existing case study JSON. See [the roadmap](roadmap.md) for CMS setup.
 - For CMS changes, trace the editor through `src/app/admin/actions.ts` and the relevant server module. Preserve admin checks at the operation boundary. Check `src/app/api/admin/media/` for media operations.
 - Contact submissions enter `src/app/api/contact/route.ts`. Check validation, persistence and notification handling separately. Use mocked delivery for automated tests.
 
@@ -22,7 +23,7 @@ Use the section relevant to the task. The current source defines behavior. If do
 | If you change | Exercise | Watch for |
 | --- | --- | --- |
 | Hero or CV | Check the configured value and the default separately | A saved setting can hide a change to the default |
-| Project visibility | Check the list and direct slug URL with a published row, then with no matching published row | Bundled content can reappear, so inspect the returned content as well as the HTTP status |
+| Project visibility | Check the list and direct slug URL with a published row, then with no matching published row | Verify no bundled record reappears when the configured database returns no match |
 | A preview or dialog | Open with the keyboard, close with Escape, check focus returns and follow the existing case-study link | A preview must not block navigation |
 | Contact form | Test invalid input, a mocked save failure and a successful save with mocked email | Local development can return success without saving a message when Supabase is absent |
 

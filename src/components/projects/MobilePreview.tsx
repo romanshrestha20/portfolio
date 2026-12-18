@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { Play, RotateCcw, X } from "lucide-react";
 
+import JobPilotPreview from "./JobPilotPreview";
 import RestaurantDemo from "./RestaurantDemo";
 import PortfolioDemo from "./PortfolioDemo";
 
@@ -139,11 +140,12 @@ const previews = [
   { slug: "portfolio-cms", name: "Portfolio CMS", Demo: PortfolioDemo, color: "bg-violet-950" },
 ];
 
-export default function MobilePreview({ slug, standalone = false }: { slug: string; standalone?: boolean }) {
+export default function MobilePreview({ slug, href }: { slug: string | null; href?: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [session, setSession] = useState(0);
   const [open, setOpen] = useState(false);
   const preview = previews.find(item => item.slug === slug);
+  if (slug === "jobpilot") return <JobPilotPreview href={href} />;
   if (!preview) return null;
   const { name, Demo, color } = preview;
 
@@ -163,7 +165,7 @@ export default function MobilePreview({ slug, standalone = false }: { slug: stri
           {open && <div key={session} className="flex flex-1 flex-col gap-5 overflow-y-auto overscroll-contain p-5 [&>button]:shrink-0">
             <Demo />
           </div>}
-          {!standalone && <a className="border-t border-slate-200 bg-white p-4 text-center font-semibold text-teal-800 underline" href={"/projects/" + slug}>Read case study</a>}
+          {href && <a className="border-t border-slate-200 bg-white p-4 text-center font-semibold text-teal-800 underline" href={href}>Read case study</a>}
         </div>
       </dialog>
     </>

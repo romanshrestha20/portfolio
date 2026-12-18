@@ -24,7 +24,7 @@ const steps = ["Dashboard", "Profile", "Jobs", "Match", "CV", "Letter", "Status"
 const action = "rounded-lg bg-[#943e1b] px-4 py-3 text-sm font-semibold text-white hover:bg-[#713014]";
 const quiet = "rounded-lg px-3 py-2 text-sm font-medium hover:bg-black/5";
 
-export default function JobPilotPreview({ hasCaseStudy }: { hasCaseStudy: boolean }) {
+export default function JobPilotPreview({ href }: { href?: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   const [step, setStep] = useState(0);
@@ -48,13 +48,8 @@ export default function JobPilotPreview({ hasCaseStudy }: { hasCaseStudy: boolea
   }
 
   return (
-    <div className="mb-10 flex flex-wrap items-center justify-between gap-5 rounded-2xl border border-signal-line bg-signal-surface p-5 sm:p-8">
-      <div>
-        <p className="signal-kicker">Interactive preview · Sample data</p>
-        <h3 className="my-2 text-3xl font-semibold text-signal-text">JobPilot</h3>
-        <p className="text-sm text-signal-muted">Compare two jobs, tailor an application and track its status.</p>
-      </div>
-      <button className="signal-button signal-button-primary" aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>
+    <>
+      <button className="signal-button" aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>
         <Play size={16} /> Try JobPilot
       </button>
       <dialog ref={dialog} onClose={reset} aria-labelledby="jobpilot-title"
@@ -137,7 +132,7 @@ export default function JobPilotPreview({ hasCaseStudy }: { hasCaseStudy: boolea
                   {done ? "Move back to saved" : "Mark as applied"}
                 </button>
               </>}
-              {hasCaseStudy && <a className="mt-5 inline-block text-sm underline" href="/projects/jobpilot">Read JobPilot case study</a>}
+              {href && <a className="mt-5 inline-block text-sm underline" href={href}>Read JobPilot case study</a>}
             </div>
           </div>
           <footer className="flex items-center justify-between border-t border-black/10 bg-white p-3 sm:px-7">
@@ -148,6 +143,6 @@ export default function JobPilotPreview({ hasCaseStudy }: { hasCaseStudy: boolea
           </footer>
         </div>
       </dialog>
-    </div>
+    </>
   );
 }

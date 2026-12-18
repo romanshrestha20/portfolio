@@ -8,9 +8,11 @@ import type { MediaAsset } from "@/types/media";
 const MAX_INPUT_BYTES = 12_000_000;
 const ALLOWED_TYPES = new Set(["image/png", "image/jpeg", "image/webp", "image/avif"]);
 
-export default function MediaPicker({ assets, selectedUrl, onSelect, libraryError }: {
+export default function MediaPicker({ assets, selectedUrl, onSelect, libraryError, label = "Project image", secondary = false }: {
   assets: MediaAsset[];
   selectedUrl: string;
+  label?: string;
+  secondary?: boolean;
   onSelect: (url: string) => void;
   libraryError?: string | null;
 }) {
@@ -161,9 +163,9 @@ export default function MediaPicker({ assets, selectedUrl, onSelect, libraryErro
 
   return (
     <div className="sm:col-span-2">
-      <input className="sr-only" name="image" value={selectedUrl} readOnly required aria-label="Selected project image URL" />
+      {!secondary && <input className="sr-only" name="image" value={selectedUrl} readOnly required aria-label="Selected project image URL" />}
       <div className="flex items-center justify-between gap-4">
-        <span className="signal-label">Project image</span>
+        <span className="signal-label">{label}</span>
         <Link href="/admin/media" target="_blank" rel="noreferrer" className="text-xs text-zinc-500 hover:text-white">Open full library ↗</Link>
       </div>
 

@@ -18,7 +18,7 @@ export default async function AdminOverview() {
         <div className="admin-metric"><Database /><span>Published</span><strong>{published}</strong></div>
         <div className="admin-metric"><Inbox /><span>Unread messages</span><strong>{unread ?? 0}</strong></div>
       </div>
-      {projects.length === 0 && <form action={seedProjects} className="admin-notice-success mt-10 border p-6"><p className="text-sm text-zinc-300">The database is connected but has no portfolio projects.</p><button className="signal-button signal-button-primary mt-5">Import existing projects</button></form>}
+      {projects.length === 0 && <form action={seedProjects} className="admin-notice-success mt-10 border p-6"><p className="text-sm text-zinc-300">The database is connected but has no portfolio projects.</p><button className="signal-button signal-button-primary mt-5">Import starter projects as drafts</button></form>}
       <div className="mt-12 flex flex-wrap gap-3"><Link href="/admin/projects" className="signal-button signal-button-primary">Manage projects <ArrowUpRight className="h-4 w-4" /></Link><Link href="/" className="signal-button" target="_blank">Open portfolio <ArrowUpRight className="h-4 w-4" /></Link></div>
     </div>
   );

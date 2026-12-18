@@ -9,7 +9,7 @@ vi.mock("@/lib/supabase/admin", () => ({
   createSupabaseAdminClient: mocks.createSupabaseAdminClient,
 }));
 
-import { getAllProjects, getPublishedProjects, rowToProject } from "@/lib/projects";
+import { getAllProjects, getPublishedProjects, getPublishedProjectBySlug, rowToProject } from "@/lib/projects";
 
 const databaseRow = {
   id: "project-1",
@@ -52,14 +52,14 @@ describe("projects repository", () => {
     await expect(getPublishedProjects()).resolves.toEqual(fallbackProjects);
   });
 
-  it("returns bundled projects when the published-project query is empty", async () => {
+  it("respects an empty published-project query", async () => {
     const order = vi.fn().mockResolvedValue({ data: [], error: null });
     const eq = vi.fn().mockReturnValue({ order });
     const select = vi.fn().mockReturnValue({ eq });
     const from = vi.fn().mockReturnValue({ select });
     mocks.createSupabaseAdminClient.mockReturnValue({ from });
 
-    await expect(getPublishedProjects()).resolves.toEqual(fallbackProjects);
+    await expect(getPublishedProjects()).resolves.toEqual([]);
     expect(from).toHaveBeenCalledWith("projects");
     expect(eq).toHaveBeenCalledWith("status", "published");
     expect(order).toHaveBeenCalledWith("display_order");
@@ -88,4 +88,11 @@ describe("projects repository", () => {
 
     await expect(getAllProjects()).rejects.toThrow("database unavailable");
   });
+});
+
+it("does not revive a bundled slug when the configured database has no published match", async () => {
+  const query = { select: vi.fn().mockReturnThis(), eq: vi.fn().mockReturnThis(), maybeSingle: vi.fn().mockResolvedValue({ data: null, error: null }) };
+  mocks.createSupabaseAdminClient.mockReturnValue({ from: () => query });
+  expect(await getPublishedProjectBySlug("clean-sync")).toBeNull();
+  expect(query.eq).toHaveBeenCalledWith("status", "published");
 });

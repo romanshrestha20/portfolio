@@ -1,3 +1,6 @@
+import StudyContent from "@/components/projects/StudyContent";
+import MobilePreview from "@/components/projects/MobilePreview";
+import { demoFor } from "@/lib/project-content";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -79,7 +82,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-8">
               <p className="signal-kicker">Case file / {project.issue} / {project.caseStudy.kicker}</p>
-              <h1 className="mt-6 max-w-[11ch] text-[clamp(3.8rem,10vw,9rem)] leading-[.82] tracking-[-.07em] text-signal-text">
+              <h1 className="mt-6 max-w-[11ch] break-words text-[clamp(3.8rem,10vw,9rem)] leading-[.82] tracking-[-.07em] text-signal-text">
                 {project.name}
               </h1>
             </div>
@@ -95,7 +98,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12">
           <div className="project-media relative aspect-[16/9] overflow-hidden border border-signal-line">
             <Image src={project.image} alt={`${project.name} product interface`} fill priority sizes="(max-width: 1600px) 100vw, 1536px" className="object-cover" />
-            <span className="absolute left-4 top-4 z-20 bg-signal px-3 py-2 font-mono text-[9px] font-bold uppercase tracking-[.16em] text-signal-bg">Published transmission</span>
+            <span className="absolute left-4 top-4 z-20 bg-signal px-3 py-2 font-mono text-[9px] font-bold uppercase tracking-[.16em] text-signal-bg">{project.caseStudy.stage || "Published transmission"}</span>
           </div>
         </div>
 
@@ -112,15 +115,11 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <div className="mt-20 grid gap-10 lg:grid-cols-12">
             <div className="lg:col-span-4">
               <p className="signal-kicker">Build notes / recorded decisions</p>
-              <p className="mt-5 max-w-sm text-sm leading-7 text-signal-muted">{project.dek}</p>
+              <p className="my-5 max-w-sm text-sm leading-7 text-signal-muted">{project.dek}</p>
+              <MobilePreview slug={demoFor(project)} />
             </div>
             <div className="lg:col-span-7 lg:col-start-6">
-              {project.caseStudy.sections.map((section, index) => (
-                <section key={section} className="grid gap-4 border-t border-signal-line py-9 sm:grid-cols-[5rem_1fr]">
-                  <h2 className="font-mono text-[10px] font-bold uppercase tracking-[.18em] text-signal">Note {String(index + 1).padStart(2, "0")}</h2>
-                  <p className="text-lg leading-8 text-signal-muted sm:text-xl sm:leading-9">{section}</p>
-                </section>
-              ))}
+              <StudyContent study={project.caseStudy} />
             </div>
           </div>
 

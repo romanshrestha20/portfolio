@@ -8,6 +8,8 @@ The public website uses the atmospheric **Northern Signal** design system. The p
 
 For AI-assisted work, start with [AGENTS.md](AGENTS.md) and the [code map](docs/code-map.md).
 
+See the [portfolio roadmap](docs/roadmap.md) for project setup, editorial rollout and verification.
+
 ## Contents
 
 - [Overview](#overview)
@@ -159,15 +161,7 @@ The secret client is never imported into a Client Component.
 
 ### Project data fallback
 
-The public website can run before Supabase is configured:
-
-```text
-Supabase configured and contains published projects?
-├── Yes → render database projects
-└── No  → render src/data/projects.js
-```
-
-This allows the public portfolio to remain available during initial setup or backend maintenance.
+Without Supabase configuration, the public site uses bundled examples. With Supabase configured, only published rows appear. Missing rows, empty lists and query errors never restore bundled case studies.
 
 ## Local development
 
@@ -341,16 +335,16 @@ Successful access requires:
 1. A valid Supabase session
 2. An email matching `ADMIN_EMAIL`
 
-### Import existing projects
+### Import starter projects as drafts
 
 When the `projects` table is empty:
 
 1. Open `/admin`.
-2. Select **Import existing projects**.
+2. Select **Import starter projects as drafts**.
 3. Open `/admin/projects`.
 4. Review project status, featured state, and display order.
 
-The import reads `src/data/projects.js` and creates database records.
+The import creates drafts from `src/data/projects.js`. Review each one before publishing. For an existing portfolio, use the New project templates individually.
 
 ### Create or edit a project
 
@@ -360,7 +354,8 @@ Project fields include:
 - Summary and technologies
 - Project image
 - Role, focus, and format
-- Case-study kicker, headline, and sections
+- Case-study label, headline, titled sections, figures and evidence for results
+- Development status and interactive preview selection
 - Live and repository URLs
 - Draft or published status
 - Featured state
@@ -545,12 +540,12 @@ npm start
 ### Projects do not appear in admin
 
 - Run `supabase/schema.sql`.
-- Use **Import existing projects** from `/admin`.
+- Use **Import starter projects as drafts** from `/admin`.
 - Check the `projects` table in Supabase.
 
 ### Public site still uses bundled projects
 
-The fallback is used when Supabase is unavailable or has no published project records. Confirm at least one database project has:
+Check the Supabase environment settings. A configured database with no published records shows no project records. Confirm at least one database project has:
 
 ```text
 status = published
@@ -642,8 +637,6 @@ portfolio/
 
 These are optional ideas. Only implement an item when requested, after checking what already exists.
 
-- Draft project preview
-- Structured case-study blocks
 - Autosave and unsaved-change protection
 - Media usage filters and relationship tracking
 - Direct upload within the media-picker dialog
