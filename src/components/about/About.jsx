@@ -4,19 +4,19 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, MapPin } from "lucide-react";
 
 export default function About({
-  intro = "I’m Roman, a software engineering student who likes turning complex flows into products that feel direct and dependable.",
-  body = "My recent work spans React interfaces, Django backends, API-driven products, and mobile applications. I care about readable code, calm interfaces, and understanding the reason behind every feature I build.",
+  intro = "I’m Roman Shrestha, an IT student at Oulu University of Applied Sciences. I specialize in web development.",
+  body = "I like working on both sides of an application. In CleanSync, I built the screens people use to book a cleaning. In JobPilot, I worked on how the app compares a job description with a candidate’s skills.",
   location = "Helsinki, Finland",
-  study = "Software Engineering · 2023—2027",
-  focus = "Frontend and full-stack product work",
-  outsideCode = "Football, travel, strong team environments",
+  study = "BEng in Information Technology · Expected 2027",
+  focus = "Full-stack web and Android development",
+  outsideCode = "Football, photography and travel",
   linkedinUrl = "https://www.linkedin.com/in/romanshrr/",
   githubUrl = "https://github.com/romanshrestha20",
   coordinates = "60.1699° N, 24.9384° E",
 }) {
   const facts = [
-    ["Based", location],
-    ["Study", study],
+    ["Location", location],
+    ["Education", study],
     ["Focus", focus],
     ["Outside code", outsideCode],
   ];
@@ -25,7 +25,7 @@ export default function About({
       <div className="mx-auto grid max-w-[1600px] gap-14 px-5 sm:px-8 lg:grid-cols-12 lg:px-12">
         <div className="lg:col-span-4">
           <p className="signal-kicker">02 / Personnel archive</p>
-          <h2 className="mt-5 text-5xl leading-[.92] tracking-[-.06em] text-signal-text sm:text-7xl">Curious by nature.<br /><em className="text-signal">Practical by design.</em></h2>
+          <h2 className="mt-5 text-5xl leading-[.92] tracking-[-.06em] text-signal-text sm:text-7xl">About <em className="text-signal">me.</em></h2>
         </div>
 
         <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .2 }} className="lg:col-span-7 lg:col-start-6">
