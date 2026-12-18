@@ -5,6 +5,10 @@ import ProjectCard from "./ProjectCard";
 import JobPilotPreview from "./JobPilotPreview";
 
 export default function Projects({ projects }) {
+  const extras = [
+    { slug: "restaurant-platform", summary: "Customize a meal and track a sample order." },
+    { slug: "portfolio-cms", summary: "Create a draft and simulate publishing it." },
+  ].filter(demo => !projects.some(project => (project.slug ?? project.id) === demo.slug));
   const featured = projects.slice(0, 3);
   const archive = projects.slice(3);
   const jobPilot = projects.find((project) => (project.slug ?? project.id) === "jobpilot");
@@ -22,6 +26,16 @@ export default function Projects({ projects }) {
 
         <div>
           <JobPilotPreview hasCaseStudy={Boolean(jobPilot)} />
+          {extras.length > 0 && (
+            <div className="mb-10 flex flex-wrap gap-4">
+              {extras.map(({ slug, summary }) => (
+                <div key={slug} className="flex-1 basis-72 rounded-2xl border border-signal-line bg-signal-surface p-5">
+                  <MobilePreview slug={slug} standalone />
+                  <p className="mt-3 text-sm text-signal-muted">{summary}</p>
+                </div>
+              ))}
+            </div>
+          )}
           {featured.map((project, index) => <ProjectCard key={project.id} project={project} index={index} />)}
         </div>
 

@@ -3,6 +3,9 @@
 import { useRef, useState } from "react";
 import { Play, RotateCcw, X } from "lucide-react";
 
+import RestaurantDemo from "./RestaurantDemo";
+import PortfolioDemo from "./PortfolioDemo";
+
 const primary = "w-full rounded-xl bg-teal-800 px-4 py-3 font-semibold text-white hover:bg-teal-900";
 const card = "rounded-2xl border border-slate-200 bg-white p-4 shadow-sm";
 const choice = "rounded-xl border border-slate-300 bg-white p-3 text-left aria-pressed:border-teal-800 aria-pressed:bg-teal-50 aria-pressed:text-teal-900 aria-pressed:ring-1 aria-pressed:ring-teal-800";
@@ -129,30 +132,38 @@ function CommunityHelp() {
   );
 }
 
-export default function MobilePreview({ slug }: { slug: string }) {
+const previews = [
+  { slug: "clean-sync", name: "CleanSync", Demo: CleanSync, color: "bg-teal-950" },
+  { slug: "community-help-platform", name: "Community Help", Demo: CommunityHelp, color: "bg-teal-950" },
+  { slug: "restaurant-platform", name: "Restaurant Platform", Demo: RestaurantDemo, color: "bg-orange-950" },
+  { slug: "portfolio-cms", name: "Portfolio CMS", Demo: PortfolioDemo, color: "bg-violet-950" },
+];
+
+export default function MobilePreview({ slug, standalone = false }: { slug: string; standalone?: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [session, setSession] = useState(0);
-  const clean = slug === "clean-sync";
-  if (!clean && slug !== "community-help-platform") return null;
-  const name = clean ? "CleanSync" : "Community Help";
+  const [open, setOpen] = useState(false);
+  const preview = previews.find(item => item.slug === slug);
+  if (!preview) return null;
+  const { name, Demo, color } = preview;
 
   return (
     <>
-      <button className="signal-button" aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>
+      <button className="signal-button" aria-haspopup="dialog" onClick={() => { setOpen(true); dialog.current?.showModal(); }}>
         <Play size={16} /> Try {name}
       </button>
-      <dialog ref={dialog} aria-label={name + " preview"} onClose={() => setSession(s => s + 1)}
+      <dialog ref={dialog} aria-label={name + " preview"} onClose={() => setOpen(false)}
         className="fixed inset-0 m-auto h-[100dvh] max-h-[100dvh] w-full max-w-[410px] overflow-hidden bg-slate-50 font-sans text-sm text-slate-900 shadow-2xl backdrop:bg-black/75 sm:h-[min(760px,92dvh)] sm:rounded-[2rem] sm:border-[7px] sm:border-slate-900">
         <div className="flex h-full flex-col">
-          <header className="flex items-center justify-between bg-teal-950 p-4 text-white">
+          <header className={"flex items-center justify-between p-4 text-white " + color}>
             <div><strong className="text-lg">{name}</strong><p className="text-xs text-teal-100">Sample data · Local only</p></div>
             <button aria-label="Restart preview" className="p-3" onClick={() => setSession(s => s + 1)}><RotateCcw size={18} /></button>
             <button aria-label="Close preview" className="p-3" onClick={() => dialog.current?.close()}><X size={20} /></button>
           </header>
-          <div key={session} className="flex flex-1 flex-col gap-5 overflow-y-auto overscroll-contain p-5 [&>button]:shrink-0">
-            {clean ? <CleanSync /> : <CommunityHelp />}
-          </div>
-          <a className="border-t border-slate-200 bg-white p-4 text-center font-semibold text-teal-800 underline" href={"/projects/" + slug}>Read case study</a>
+          {open && <div key={session} className="flex flex-1 flex-col gap-5 overflow-y-auto overscroll-contain p-5 [&>button]:shrink-0">
+            <Demo />
+          </div>}
+          {!standalone && <a className="border-t border-slate-200 bg-white p-4 text-center font-semibold text-teal-800 underline" href={"/projects/" + slug}>Read case study</a>}
         </div>
       </dialog>
     </>
