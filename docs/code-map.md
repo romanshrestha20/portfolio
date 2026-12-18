@@ -17,6 +17,17 @@ Use the section relevant to the task. The current source defines behavior. If do
 - For CMS changes, trace the editor through `src/app/admin/actions.ts` and the relevant server module. Preserve admin checks at the operation boundary. Check `src/app/api/admin/media/` for media operations.
 - Contact submissions enter `src/app/api/contact/route.ts`. Check validation, persistence and notification handling separately. Use mocked delivery for automated tests.
 
+## Choose the right check
+
+| If you change | Exercise | Watch for |
+| --- | --- | --- |
+| Hero or CV | Check the configured value and the default separately | A saved setting can hide a change to the default |
+| Project visibility | Check the list and direct slug URL with a published row, then with no matching published row | Bundled content can reappear, so inspect the returned content as well as the HTTP status |
+| A preview or dialog | Open with the keyboard, close with Escape, check focus returns and follow the existing case-study link | A preview must not block navigation |
+| Contact form | Test invalid input, a mocked save failure and a successful save with mocked email | Local development can return success without saving a message when Supabase is absent |
+
+These are checks for the affected feature only. Use fixtures or a test environment for state changes.
+
 ## Verification
 
 Run commands from the repository root. Choose checks that exercise the change.
