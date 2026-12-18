@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, Github } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import MobilePreview from "./MobilePreview";
 
 export default function ProjectCard({ project, index }) {
   const projectHref = `/projects/${project.slug ?? project.id}`;
@@ -27,6 +28,7 @@ export default function ProjectCard({ project, index }) {
 
         <div className="mt-10 flex flex-wrap gap-3">
           <Link href={projectHref} className="signal-button signal-button-primary">Read case study <ArrowUpRight className="h-4 w-4" /></Link>
+          <MobilePreview slug={project.slug ?? project.id} />
           {project.links.live && <a href={project.links.live} target="_blank" rel="noreferrer" className="signal-button">Live site <ArrowUpRight className="h-4 w-4" /></a>}
           {project.links.code && <a href={project.links.code} target="_blank" rel="noreferrer" className="signal-button" aria-label={`${project.name} source code`}><Github className="h-4 w-4" /></a>}
         </div>
