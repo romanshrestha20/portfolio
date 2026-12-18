@@ -16,8 +16,8 @@ export default function Hero({
   name = "Roman Shrestha",
   role = "Software Engineer",
   location = "Helsinki, Finland",
-  availability = "Available for internship",
-  intro = "Full-stack web and mobile products—engineered for clear flows, dependable systems, and actual people.",
+  availability = "Open to internships",
+  intro = "I use React, TypeScript and Kotlin to build tools for job seekers, local communities and service providers.",
 }) {
   const reduceMotion = useReducedMotion();
 
@@ -34,24 +34,24 @@ export default function Hero({
         >
           <motion.div variants={reveal} className="signal-label mb-7 flex items-center gap-3 text-signal">
             <span className="studio-mark">●</span>
-            [VARIANT STATUS: UNPRUNED / {availability}]
+            {availability}
           </motion.div>
 
           <motion.p variants={reveal} className="mb-4 text-xs font-bold uppercase tracking-[.18em] text-signal-muted sm:text-sm">
             {name} / {role} / {location}
           </motion.p>
-          <motion.h1 variants={reveal} className="studio-hero-title max-w-[9ch] text-[clamp(3.6rem,15vw,6rem)] leading-[0.82] tracking-[-0.065em] text-signal-text lg:text-[clamp(5rem,8vw,9rem)]">
-            Building<br /><span className="studio-italic">useful signals.</span>
+          <motion.h1 variants={reveal} className="studio-hero-title max-w-[12ch] text-[clamp(3rem,13vw,6rem)] leading-[0.94] tracking-[-0.065em] text-signal-text lg:text-[clamp(5rem,8vw,9rem)]">
+            I build web<br />and <span className="studio-italic">mobile apps.</span>
           </motion.h1>
           <motion.p variants={reveal} className="mt-7 max-w-xl text-sm leading-7 text-signal-muted sm:text-base">
             {intro}
           </motion.p>
           <motion.div variants={reveal} className="mt-8 flex flex-col gap-3 sm:flex-row">
             <a href="#projects" className="signal-button signal-button-primary">
-              See selected work <ArrowDownRight className="h-4 w-4" />
+              Explore projects <ArrowDownRight className="h-4 w-4" />
             </a>
             <a href={resumeUrl} target="_blank" rel="noreferrer" className="signal-button">
-              Open résumé <ArrowUpRight className="h-4 w-4" />
+              View CV <ArrowUpRight className="h-4 w-4" />
             </a>
           </motion.div>
         </motion.div>
