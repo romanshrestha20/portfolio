@@ -1,4 +1,5 @@
 import Link from "next/link";
+import MobilePreview from "./MobilePreview";
 import { ArrowUpRight } from "lucide-react";
 import ProjectCard from "./ProjectCard";
 import JobPilotPreview from "./JobPilotPreview";
@@ -29,11 +30,14 @@ export default function Projects({ projects }) {
             <p className="signal-kicker mb-6">More from the studio</p>
             <div className="border-t border-signal-line">
               {archive.map((project) => (
-                <Link key={project.id} href={`/projects/${project.slug ?? project.id}`} className="group grid w-full gap-3 border-b border-signal-line py-6 text-left transition hover:pl-3 sm:grid-cols-[1fr_1fr_auto] sm:items-center">
-                  <span className="text-2xl font-semibold tracking-[-.04em] text-signal-text">{project.name}</span>
-                  <span className="text-sm text-signal-muted">{project.tags.join(" · ")}</span>
-                  <ArrowUpRight className="h-5 w-5 text-signal transition group-hover:rotate-45" />
-                </Link>
+                <div key={project.id} className="flex flex-col items-start gap-4 border-b border-signal-line py-6 md:flex-row md:items-center">
+                  <Link href={`/projects/${project.slug ?? project.id}`} className="group grid min-w-0 flex-1 gap-3 text-left transition hover:pl-3 sm:grid-cols-[1fr_1fr_auto] sm:items-center">
+                    <span className="text-2xl font-semibold tracking-[-.04em] text-signal-text">{project.name}</span>
+                    <span className="text-sm text-signal-muted">{project.tags.join(" · ")}</span>
+                    <ArrowUpRight className="h-5 w-5 text-signal transition group-hover:rotate-45" />
+                  </Link>
+                  <MobilePreview slug={project.slug ?? project.id} />
+                </div>
               ))}
             </div>
           </div>
