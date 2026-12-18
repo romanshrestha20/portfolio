@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import ProjectCard from "./ProjectCard";
+import JobPilotPreview from "./JobPilotPreview";
 
 export default function Projects({ projects }) {
   const featured = projects.slice(0, 3);
   const archive = projects.slice(3);
+  const jobPilot = projects.find((project) => (project.slug ?? project.id) === "jobpilot");
 
   return (
     <section id="projects" className="signal-section bg-signal-bg">
@@ -18,6 +20,7 @@ export default function Projects({ projects }) {
         </div>
 
         <div>
+          <JobPilotPreview hasCaseStudy={Boolean(jobPilot)} />
           {featured.map((project, index) => <ProjectCard key={project.id} project={project} index={index} />)}
         </div>
 
