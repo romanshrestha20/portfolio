@@ -13,6 +13,15 @@ This repository serves the public Northern Signal portfolio and the private Sign
 - Keep secrets and privileged clients server-side. Preserve authorization and publication checks. Do not expose private messages, drafts or credentials in logs, examples or fixtures.
 - A code edit does not imply permission to publish content, run remote migrations, send messages, merge or deploy. Follow the user's explicit authorization for those actions.
 
+## Decide what belongs in the diff
+
+For each proposed change, ask which requested outcome would fail without it. Include necessary regression tests and corrections to documentation affected by the change. Drop speculative work. A small task needs no separate planning document.
+
+- **Bug fix**. Reproduce the failure or identify the failing path. Fix its cause and check the same scenario after the edit. Keep unrelated failures separate.
+- **New feature**. Complete the requested user journey using existing patterns. Start with one concrete implementation. Extract shared code when a second real use requires it.
+- **Documentation**. Check paths, scripts and claims against the current branch. Keep durable rules here and implementation details in the code map. Avoid duplicate roadmaps, session logs and generated status reports unless requested.
+- **Git operations**. Inspect the branch comparison before merging. Include only the requested work and verify the resulting target branch. Never discard someone else's work to make a check pass.
+
 ## Examples of scope
 
 | Request | Expected change | Leave out |
