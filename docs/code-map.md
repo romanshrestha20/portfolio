@@ -43,3 +43,10 @@ Run commands from the repository root. Choose checks that exercise the change.
 Check `package.json` before assuming other scripts exist. For UI work, exercise the changed flow and a relevant failure or empty state. Distinguish fallback-only checks from checks with a configured database. Record any unavailable checks honestly.
 
 For setup and environment details, see the [README](../README.md). Never paste real environment values into documentation.
+
+## GitHub project import
+
+- `src/components/admin/GitHubImport.tsx` reviews suggestions on the new project page. `ProjectEditor.tsx` switches between the original manual storage key and a repository ID suffix. Reanalyzing a repository resumes its local draft until saved or discarded. Imported demos default to none.
+- `src/app/admin/github-actions.ts` checks admin access before analysis. `src/lib/github-import.ts` constructs fixed GitHub API requests from validated owner and repository segments. No credentials, redirects or remote image requests. The ten-second GitHub deadline covers up to four reads, each limited to 256 KiB. Only the README and root package.json use the captured commit. Missing optional files leave manual input available.
+- `src/app/admin/actions.ts` uses normal project validation, checks the submitted source format and repeats duplicate checks before inserting a draft. Source fields are admin-supplied metadata. They do not prove ownership. Later edits omit both provenance columns. Keep the migration and schema synchronized. The unique index handles concurrent imports. Legacy code URL matching is best effort.
+- See `tests/app/github-import.test.ts` and the [verification checklist](roadmap.md#import-verification).

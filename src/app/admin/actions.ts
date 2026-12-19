@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { findImportedProject, sourceSchema } from "@/lib/github-import";
 import { projectPayload } from "@/lib/project-form";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/auth";
@@ -118,9 +119,17 @@ export async function saveProject(_previousState: SaveProjectState, formData: Fo
     if (!db) return { status: "error", message: "Supabase is not configured." };
     const existingId = formData.get("existingId");
     if (existingId && existingId !== payload.id) return { status: "error", message: "Project IDs cannot change." };
+    if (formData.has("githubSource")) {
+      if (existingId) return { status: "error", message: "Imports must start as new drafts." };
+      const source = sourceSchema.parse(JSON.parse(String(formData.get("githubSource"))));
+      const match = await findImportedProject(source, payload.slug);
+      if (match?.duplicate) return { status: "error", message: "This repository already has a project." };
+      Object.assign(payload, { status: "draft", github_repository_id: source.repositoryId, imported_commit_sha: source.sha });
+    }
     const { error } = existingId
       ? await db.from("projects").update(payload).eq("id", payload.id).select("id").single()
       : await db.from("projects").insert(payload);
+    if (error?.code === "23505") return { status: "error", message: "Repository, project ID or slug already in use." };
     if (error) return { status: "error", message: error.message };
     revalidatePath("/"); revalidatePath("/admin/projects");
     return { status: "success" };

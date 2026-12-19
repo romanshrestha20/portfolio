@@ -11,9 +11,13 @@ import StudyContent from "@/components/projects/StudyContent";
 import { demos, stages, studySections } from "@/lib/project-content";
 import MediaPicker from "@/components/admin/MediaPicker";
 
+import GitHubImport from "./GitHubImport";
+import type { Source } from "@/lib/github-import";
+
 const DRAFT_KEY = "portfolio:new-project-draft:v1";
 
 type ProjectDraft = {
+  source?: Source;
   name: string;
   id: string;
   slug: string;
@@ -70,9 +74,9 @@ function createInitialDraft(project?: Project): ProjectDraft {
   };
 }
 
-function readDraft(fallback: ProjectDraft): ProjectDraft | null {
+function readDraft(fallback: ProjectDraft, key = DRAFT_KEY): ProjectDraft | null {
   try {
-    const stored = localStorage.getItem(DRAFT_KEY);
+    const stored = localStorage.getItem(key);
     if (!stored) return null;
     const parsed = JSON.parse(stored) as Partial<ProjectDraft>;
     if (!parsed || typeof parsed !== "object") return null;
@@ -104,17 +108,7 @@ export default function ProjectEditor({ project, mediaAssets, mediaError }: {
   const [hydrated, setHydrated] = useState(!isNewProject);
   const [autosaveEnabled, setAutosaveEnabled] = useState(false);
   const [restored, setRestored] = useState(false);
-  const draftRef = useRef(draft);
-  const autosaveEnabledRef = useRef(autosaveEnabled);
   const [saveState, formAction, saving] = useActionState(saveProject, initialSaveState);
-
-  useEffect(() => {
-    draftRef.current = draft;
-  }, [draft]);
-
-  useEffect(() => {
-    autosaveEnabledRef.current = autosaveEnabled;
-  }, [autosaveEnabled]);
 
   useEffect(() => {
     if (!isNewProject) return;
@@ -129,40 +123,40 @@ export default function ProjectEditor({ project, mediaAssets, mediaError }: {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isNewProject]);
 
-  useEffect(() => {
-    if (!isNewProject || !hydrated || !autosaveEnabled) return;
-    const timer = window.setTimeout(() => {
-      try {
-        localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
-      } catch {
-        // Storage can be unavailable in privacy modes; editing must still work.
-      }
-    }, 350);
-    return () => window.clearTimeout(timer);
-  }, [autosaveEnabled, draft, hydrated, isNewProject]);
+  const draftKey = draft.source ? DRAFT_KEY + ":" + draft.source.repositoryId : DRAFT_KEY;
 
   useEffect(() => {
-    if (!isNewProject) return;
-    const flushDraft = () => {
-      if (!autosaveEnabledRef.current) return;
-      try {
-        localStorage.setItem(DRAFT_KEY, JSON.stringify(draftRef.current));
-      } catch {
-        // Ignore unavailable browser storage.
-      }
+    if (!isNewProject || !hydrated || !autosaveEnabled || saveState.status === "success") return;
+    const flush = () => {
+      try { localStorage.setItem(draftKey, JSON.stringify(draft)); } catch { /* Keep editing in memory. */ }
     };
-    window.addEventListener("pagehide", flushDraft);
-    return () => window.removeEventListener("pagehide", flushDraft);
-  }, [isNewProject]);
+    const timer = window.setTimeout(flush, 350);
+    window.addEventListener("pagehide", flush);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("pagehide", flush);
+    };
+  }, [autosaveEnabled, draft, draftKey, hydrated, isNewProject, saveState.status]);
 
   useEffect(() => {
     if (saveState.status !== "success") return;
     if (isNewProject) {
-      try { localStorage.removeItem(DRAFT_KEY); } catch { /* Continue to the saved project list. */ }
+      try { localStorage.removeItem(draftKey); } catch { /* Continue to the saved project list. */ }
     }
     router.push("/admin/projects?saved=1");
     router.refresh();
-  }, [isNewProject, router, saveState.status]);
+  }, [draftKey, isNewProject, router, saveState.status]);
+
+  function switchDraft(next: ProjectDraft) {
+    if (autosaveEnabled) {
+      try { localStorage.setItem(draftKey, JSON.stringify(draft)); }
+      catch { window.alert("Browser storage unavailable. Save your current draft before switching."); return; }
+    }
+    const saved = readDraft(defaults, next.source ? DRAFT_KEY + ":" + next.source.repositoryId : DRAFT_KEY);
+    setDraft(saved ?? next);
+    setRestored(Boolean(saved));
+    setAutosaveEnabled(Boolean(saved || next.source));
+  }
 
   function update<K extends keyof ProjectDraft>(field: K, value: ProjectDraft[K]) {
     setDraft((current) => ({ ...current, [field]: value, updatedAt: new Date().toISOString() }));
@@ -171,14 +165,32 @@ export default function ProjectEditor({ project, mediaAssets, mediaError }: {
 
   function discardDraft() {
     if (!window.confirm("Discard this unsaved project draft and reset every field?")) return;
-    try { localStorage.removeItem(DRAFT_KEY); } catch { /* The in-memory draft can still be reset. */ }
-    setDraft(createInitialDraft());
-    setAutosaveEnabled(false);
-    setRestored(false);
+    try { localStorage.removeItem(draftKey); } catch { /* The in-memory draft can still be reset. */ }
+    const manual = draft.source && readDraft(defaults);
+    setDraft(manual || defaults);
+    setAutosaveEnabled(Boolean(manual));
+    setRestored(Boolean(manual));
   }
 
   return (
+    <>
+    {isNewProject && hydrated && !saving && !draft.source && <GitHubImport apply={(source, { intro, ...values }) => {
+      const next = createInitialDraft();
+      for (const [field, value] of Object.entries(values)) {
+        if (value !== undefined) Object.assign(next, { [field]: value });
+      }
+      if (intro) next.sections = [{ title: "Overview", body: intro }];
+      switchDraft({ ...next, source, demo: "none" });
+    }} />}
+    {draft.source && <section className="mt-8 grid gap-3 text-sm">
+      <p role="status" className="break-words">Imported from {draft.source.path} · {draft.source.sha.slice(0, 7)}. Check the issue, choose a cover and complete your facts and case study. Save as a draft before publishing.</p>
+      <div className="flex flex-wrap gap-3">
+        <button className="signal-button" disabled={saving} onClick={() => switchDraft(defaults)}>Return to manual draft</button>
+        <button className="signal-button" disabled={saving} onClick={discardDraft}>Discard import</button>
+      </div>
+    </section>}
     <form action={formAction} className="mt-10 space-y-10">
+      {draft.source && <input type="hidden" name="githubSource" value={JSON.stringify(draft.source)} />}
       {project && <input type="hidden" name="existingId" value={project.id} />}
       {isNewProject && hydrated && !draft.name && !draft.id && !autosaveEnabled && (
         <div className="flex flex-wrap gap-3">
@@ -300,7 +312,7 @@ export default function ProjectEditor({ project, mediaAssets, mediaError }: {
       <section><h2 className="admin-section-title">Publishing</h2><div className="admin-form-grid">
         <label className="signal-label flex flex-col gap-2">Live URL<input className="signal-control" type="url" pattern="https?://.+" title="Start with http:// or https://" name="liveUrl" value={draft.liveUrl} onChange={(event) => update("liveUrl", event.target.value)} /></label>
         <label className="signal-label flex flex-col gap-2">Repository URL<input className="signal-control" type="url" pattern="https?://.+" title="Start with http:// or https://" name="codeUrl" value={draft.codeUrl} onChange={(event) => update("codeUrl", event.target.value)} /></label>
-        <label className="signal-label flex flex-col gap-2">Status<select className="signal-control" name="status" value={draft.status} onChange={(event) => update("status", event.target.value as ProjectDraft["status"])}><option value="draft">Draft</option><option value="published">Published</option></select></label>
+        <label className="signal-label flex flex-col gap-2">Status<select className="signal-control" name="status" value={draft.status} onChange={(event) => update("status", event.target.value as ProjectDraft["status"])}><option value="draft">Draft</option>{!draft.source && <option value="published">Published</option>}</select></label>
         <label className="signal-label flex flex-col gap-2">Display order<input className="signal-control" type="number" min="0" name="displayOrder" value={draft.displayOrder} onChange={(event) => update("displayOrder", event.target.value)} /></label>
         <label className="flex items-center gap-3 text-sm text-zinc-300"><input type="checkbox" name="featured" checked={draft.featured} onChange={(event) => update("featured", event.target.checked)} className="admin-checkbox h-4 w-4" />Featured project</label>
       </div></section>
@@ -313,5 +325,6 @@ export default function ProjectEditor({ project, mediaAssets, mediaError }: {
         {isNewProject && autosaveEnabled && <span className="text-[10px] uppercase tracking-[.12em] text-signal-muted">Draft autosaves locally</span>}
       </div>
     </form>
+    </>
   );
 }
