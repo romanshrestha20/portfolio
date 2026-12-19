@@ -48,3 +48,22 @@ Review spacing, screenshot crops, typography, touch targets, dialog scrolling an
 ## P4 · Release verification (planned)
 
 Run type checking, Vitest and the production build. Exercise the staging CMS and test production links after an authorized release. Check widths from 320 to 1440 pixels. Target Lighthouse performance of 90 or higher and accessibility and SEO of 95 or higher. Report measured results and remaining gaps.
+
+## GitHub Project Import (G0, G1 and G2)
+
+Implemented together on the feature branch. Deployment requires the [GitHub import migration](../supabase/migrations/20261219_github_import.sql) on existing databases. Independent of P2.
+
+- G0 protects analysis with admin authorization, limits GitHub reads and keeps imported drafts separate from manual work. One imported project per GitHub repository ID.
+- G1 reads public repository metadata and a README excerpt. The first save creates a draft. Publishing stays in the existing editor.
+- G2 suggests the primary language and recognized root package.json dependencies. Review, edit or omit each populated field. Confirm personal contributions, results and demo choices yourself.
+
+### Import verification
+
+1. Run the migration twice in a disposable database with manual projects. Verify existing rows still work and duplicate non-null repository IDs fail.
+2. Run `npm run typecheck`, `npm test` and `npm run build`. The automated import tests use GitHub and database fixtures.
+3. In an authorized staging CMS, begin a manual draft. Try an invalid URL, then a public repository. Verify cancellation, optional file failures, edited suggestions, excluded links and mobile controls.
+4. Switch drafts and reanalyze the same repository. Check local edits survive. Select a cover, preview the case study and save. Verify the draft stays off public pages and importing again links to the existing record. Reopen for publication review.
+
+### Later proposals
+
+G3 could add evidence-based writing suggestions. G4 could support selected README images. G5 could compare revisions without overwriting edits. G6 could propose P2 updates after that feature ships. G7 and G8 cover private access and notifications. Each needs a separate scope decision.

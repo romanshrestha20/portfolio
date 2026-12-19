@@ -10,6 +10,12 @@ For AI-assisted work, start with [AGENTS.md](AGENTS.md) and the [code map](docs/
 
 See the [portfolio roadmap](docs/roadmap.md) for project setup, editorial rollout and verification.
 
+### Import a public GitHub project
+
+For existing databases, apply the [import migration](supabase/migrations/20261219_github_import.sql) before enabling imports. New installations include it in [schema.sql](supabase/schema.sql). No GitHub token is required.
+
+In Signal Control, open Projects → New project → Import from GitHub. Enter an HTTPS repository URL, analyze it and review the suggestions. Open the imported draft, choose a cover, complete the project facts and case study, then save. Reopen the saved draft to publish. To resume an unsaved import, analyze the same repository in the same browser. Manual creation and templates remain available.
+
 ## Contents
 
 - [Overview](#overview)
