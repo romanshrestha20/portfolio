@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { ArrowRight, Play, RotateCcw, X } from "lucide-react";
 
 const skills = ["React", "TypeScript", "Vitest", "SQL"];
@@ -25,6 +25,7 @@ const action = "rounded-lg bg-[#943e1b] px-4 py-3 text-sm font-semibold text-whi
 const quiet = "rounded-lg px-3 py-2 text-sm font-medium hover:bg-black/5";
 
 export default function JobPilotPreview({ href }: { href?: string }) {
+  const titleId = useId();
   const dialog = useRef<HTMLDialogElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   const [step, setStep] = useState(0);
@@ -52,12 +53,12 @@ export default function JobPilotPreview({ href }: { href?: string }) {
       <button className="signal-button" aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>
         <Play size={16} /> Try JobPilot
       </button>
-      <dialog ref={dialog} onClose={reset} aria-labelledby="jobpilot-title"
+      <dialog ref={dialog} onClose={reset} aria-labelledby={titleId}
         className="fixed inset-0 m-auto h-[100dvh] max-h-[100dvh] w-full max-w-4xl overflow-hidden bg-[#faf7f2] font-sans text-[#302821] shadow-2xl backdrop:bg-black/70 sm:h-[min(680px,90dvh)] sm:rounded-2xl [&_button:focus-visible]:outline-[#943e1b]">
         <div className="flex h-full flex-col [color-scheme:light]">
           <header className="flex items-center justify-between gap-1 border-b border-black/10 px-4 py-3 sm:px-7">
             <div>
-              <strong id="jobpilot-title" className="text-xl tracking-tight">JobPilot</strong>
+              <strong id={titleId} className="text-xl tracking-tight">JobPilot</strong>
               <p className="text-xs text-[#84411f]">Sample data · No sending</p>
             </div>
             <div className="flex items-center">

@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { FolderKanban, Gauge, ImageIcon, Inbox, Settings } from "lucide-react";
+import { Activity, FolderKanban, Gauge, ImageIcon, Inbox, Settings } from "lucide-react";
 
 const nav = [
   ["Overview", "/admin", Gauge],
   ["Projects", "/admin/projects", FolderKanban],
+  ["Currently building", "/admin/currently-building", Activity],
   ["Media", "/admin/media", ImageIcon],
   ["Messages", "/admin/messages", Inbox],
   ["Settings", "/admin/settings", Settings],

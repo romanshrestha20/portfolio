@@ -1,3 +1,6 @@
+import CurrentlyBuilding from "@/components/home/CurrentlyBuilding";
+import { getPublishedUpdate } from "@/lib/development-updates";
+import { demoFor } from "@/lib/project-content";
 import Navbar from "@/components/navbar/Navbar";
 import Hero from "@/components/home/Hero";
 import Projects from "@/components/projects/Projects";
@@ -15,7 +18,10 @@ import { absoluteUrl, serializeJsonLd, SITE_URL } from "@/lib/seo";
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const [projects, settings] = await Promise.all([getPublishedProjects(), getPortfolioSettings()]);
+  const [projects, settings, update] = await Promise.all([
+    getPublishedProjects(), getPortfolioSettings(), getPublishedUpdate(),
+  ]);
+  const active = projects.find(p => p.status === "published" && p.id === update?.project_id);
   const details = settings.personalDetails;
   const personId = `${SITE_URL}/#person`;
   const jsonLd = {
@@ -65,6 +71,11 @@ export default async function HomePage() {
         availability={details.availability}
         intro={details.heroIntro}
       />
+      {update && active && (
+        <CurrentlyBuilding update={update} publishedAt={update.published_at} project={{
+          id: active.id, name: active.name, slug: active.slug ?? active.id, demo: demoFor(active),
+        }} />
+      )}
       <Projects projects={projects} />
       <About
         intro={details.aboutIntro}

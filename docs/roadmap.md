@@ -1,6 +1,6 @@
 # Portfolio roadmap
 
-Use [AGENTS.md](../AGENTS.md) for scope. Only P0 and P1 belong to the current implementation. Later phases need a separate request. A merged code change does not publish CMS records.
+Use [AGENTS.md](../AGENTS.md) for scope. The current implementation covers P0 through P2. Later phases need a separate request. A merged code change does not publish CMS records.
 
 ## P0 · Content and positioning
 
@@ -37,9 +37,21 @@ For each case study, describe the problem, contribution, solution, architecture,
 - In an authorized staging CMS, save, reopen, publish and unpublish a sample. Confirm referenced media cannot be deleted. Verify both themes, mobile navigation, keyboard focus and the five local demos.
 - Before production release, inspect saved copy and project flags. Review links, screenshots and publication choices. Do not bulk overwrite production records.
 
-## P2 · Currently building (planned)
+## P2 · Currently building
 
-Place a compact update after the hero. Begin with JobPilot. Reference a published project and show its phase, three recent achievements, technologies, optional next milestone and last published date. Manage visibility, preview links and separate draft and published versions in Signal Control. Preserve other site settings and hide missing or unpublished records.
+Implemented in code. Production activation requires the [database migration and editorial workflow](../README.md#currently-building-migration).
+
+- One independent homepage publication references a published project. It includes a phase, development status, summary, optional achievement list, technologies, optional next milestone and publication date. Show the first three achievements and expand the rest on demand.
+- Signal Control supports draft creation, editing, preview, publication, replacement, unpublishing and copying history. The editor defaults to JobPilot when published. No sample update is inserted automatically.
+- A separate table avoids overwriting personal settings or media selections. Authorization is enforced on the server. No browser role can query private revisions directly.
+
+### P2 verification
+
+1. Run `npm test`, `npm run typecheck` and `npm run build`. Use a disposable Supabase database for the [SQL regression script](../tests/sql/development-updates.sql). Run as schema owner after installing the migration with no active update. The script rolls back its fixture.
+2. In staging, verify anonymous users reach the admin login. Publish a test project, create a draft and confirm that no update appears publicly. Check preview and publication at mobile and desktop widths in both themes.
+3. Open two drafts in separate tabs. Publish one and confirm the stale tab cannot replace it without refreshing. Edit a draft in two tabs and check stale saves are rejected. Verify published text and date remain stable while editing.
+4. Test optional fields, both link toggles, unavailable demos, archive, copy, unpublish and project visibility. Confirm deleting a disposable project removes only its own history. Verify other homepage content remains intact if the table is unavailable.
+5. Before a live release, confirm the Supabase API recognizes the migration and that real admin sign-in and editing work. Local simulations do not establish hosted service readiness. To disable the section, unpublish the current update and retain history.
 
 ## P3 · Visual polish and mobile experience (planned)
 

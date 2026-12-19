@@ -4,7 +4,7 @@ Use the section relevant to the task. The current source defines behavior. If do
 
 ## Public site
 
-- Start at `src/app/page.tsx`. It loads published projects and portfolio settings on the server. Follow its component imports for the hero, projects, about, skills, contact and footer. Preserve the immediate visibility of CMS updates when changing caching.
+- Start at `src/app/page.tsx`. It loads published projects, the active development update and portfolio settings on the server. Follow its component imports for the hero, projects, about, skills, contact and footer. Preserve the immediate visibility of CMS updates when changing caching.
 - Project detail pages live in `src/app/projects/[slug]/page.tsx`. Check both navigation from the homepage and direct URL access. Keep existing slugs stable.
 - Check `src/lib/seo.ts` for the canonical origin and URL helpers. The public domain is [www.roman-shrestha.info](https://www.roman-shrestha.info).
 - Follow the component’s existing Tailwind classes and shared styles. Check both themes, mobile and desktop, and keyboard focus when changing interactions.
@@ -17,6 +17,13 @@ Use the section relevant to the task. The current source defines behavior. If do
 - See `src/lib/project-content.ts` for grouping and demo mapping, `src/lib/project-form.ts` for save validation and `StudyContent.tsx` for shared preview and public rendering. Optional fields remain in the existing case study JSON. See [the roadmap](roadmap.md) for CMS setup.
 - For CMS changes, trace the editor through `src/app/admin/actions.ts` and the relevant server module. Preserve admin checks at the operation boundary. Check `src/app/api/admin/media/` for media operations.
 - Contact submissions enter `src/app/api/contact/route.ts`. Check validation, persistence and notification handling separately. Use mocked delivery for automated tests.
+
+## Currently building
+
+- `src/lib/development-updates.ts` queries only a published update joined to a published project. The homepage also checks the published list before rendering. Omit the section on missing configuration, query errors or invalid data. Never load a draft as a fallback.
+- `src/lib/development-update-form.ts` defines the validated record and editable fields. `src/components/home/CurrentlyBuilding.tsx` renders both the saved homepage update and the private preview. Use the existing demo resolver and project slug. Do not copy project metadata to the update table.
+- `src/app/admin/(workspace)/currently-building/page.tsx` authorizes the history query. `src/components/admin/DevelopmentUpdateEditor.tsx` manages local edits. `src/app/admin/development-actions.ts` authorizes each mutation and validates the input again. Draft updates compare ID, status and timestamp. Published and archived entries are copied before editing.
+- `supabase/migrations/20261219_development_updates.sql` and the matching block in `supabase/schema.sql` define the table, RLS, unique live index, timestamp trigger and service-only publication RPC. Keep both definitions synchronized. The RPC serializes publication, checks the expected live ID and reviewed timestamp, locks the referenced project and switches publication in one transaction. A null draft ID archives the expected live row. See [verification](roadmap.md#p2-verification).
 
 ## Choose the right check
 

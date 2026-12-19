@@ -37,6 +37,7 @@ This repository contains two connected experiences:
 - Full-screen, image-led hero
 - Selected project presentations
 - Additional project archive
+- Optional Currently building update between the hero and selected projects
 - Dedicated project case studies at `/projects/[slug]`
 - About and capabilities sections
 - Responsive light and dark themes
@@ -232,6 +233,7 @@ The schema creates:
 - `media_assets`
 - `resume_assets`
 - `personal_details_history`
+- `development_updates` and the atomic publication function
 - `portfolio-media` Storage bucket
 - Row Level Security configuration
 - Public read policy for portfolio media
@@ -264,6 +266,10 @@ This creates the revision archive and a database trigger that captures changes
 to `site_settings.content.personalDetails`.
 
 Do not run the media migration separately on a fresh project after running the latest `schema.sql`; the current full schema already includes it.
+
+### Currently building migration
+
+For an existing database, apply [20261219_development_updates.sql](supabase/migrations/20261219_development_updates.sql) once as the schema owner after the projects table exists. Fresh installations include the same SQL in [schema.sql](supabase/schema.sql). No additional environment variables are needed. The migration creates no sample records. Before rollout, follow the [staging checks](docs/roadmap.md#p2-verification).
 
 ### Create the admin account
 
@@ -334,6 +340,16 @@ Successful access requires:
 
 1. A valid Supabase session
 2. An email matching `ADMIN_EMAIL`
+
+### Manage Currently building
+
+1. Open Projects. Confirm the project has a published case study. If JobPilot only has a standalone demo, review its starter draft and publish the project first.
+2. Open Currently building at `/admin/currently-building`. Choose a published project, status and phase. Enter a short summary. Use one achievement per line and separate technologies with commas. The milestone and both lists are optional.
+3. Choose whether to show the project demo and case study. The demo button appears only for supported demos. Save the draft, then select **Preview update**. Publishing requires a saved, unchanged revision.
+4. Choose **Publish update** or **Replace published update**. The previous publication is archived in the same transaction. The homepage date is the publication date in Helsinki time.
+5. Choose **Edit as a new draft** to change a publication. **Unpublish current update** hides the section. **Copy to new draft** starts a revision from history. Save before navigating away.
+
+Unpublishing the project hides its update until the project returns. Unpublish the update separately to keep it hidden. Deleting a project deletes its draft, published and archived updates. The dashboard asks for confirmation.
 
 ### Import starter projects as drafts
 
