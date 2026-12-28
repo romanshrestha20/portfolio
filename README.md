@@ -4,7 +4,7 @@ A full-stack portfolio and content-management system built with Next.js, React, 
 
 The public website uses the atmospheric **Northern Signal** design system. The private **Signal Control** workspace manages projects, media, publishing state, and contact messages without editing source files.
 
-**Live website:** [www.roman-shrestha.info](https://www.roman-shrestha.info)
+**Live website:** [romanshrestha.info.np](https://romanshrestha.info.np)
 
 For AI-assisted work, start with [AGENTS.md](AGENTS.md) and the [code map](docs/code-map.md).
 
@@ -502,8 +502,9 @@ The application requires a Next.js server runtime. Static GitHub Pages hosting c
 3. Add the Supabase, admin, and Resend environment variables.
 4. Deploy.
 5. Test `/admin/login`, project publishing, media upload, and contact submission.
-6. Add `www.roman-shrestha.info` under project domains.
-7. Follow Vercel’s DNS instructions.
+6. Add `romanshrestha.info.np` under project domains.
+7. Add `www.romanshrestha.info.np` and configure a permanent (308) redirect to the primary domain in Vercel. The Next.js redirect is a fallback.
+8. Follow Vercel’s DNS instructions.
 
 Add these variables to the deployment environment:
 
@@ -518,7 +519,7 @@ CONTACT_EMAIL_FROM
 CONTACT_EMAIL_TO
 ```
 
-After deployment, set the Supabase Authentication Site URL to the production domain.
+After deployment, set the Supabase Authentication Site URL to `https://romanshrestha.info.np` and update any configured redirect allowlist entries. Check the Resend sender domains in the deployment environment and review any uploaded résumé and CMS links for outdated addresses.
 
 The legacy GitHub Pages workflow should be removed or disabled before merging the Next.js deployment branch.
 
@@ -658,7 +659,7 @@ This portfolio and its content are maintained by Roman Shrestha. Project source 
 
 ## Contact
 
-- Website: [www.roman-shrestha.info](https://www.roman-shrestha.info)
+- Website: [romanshrestha.info.np](https://romanshrestha.info.np)
 - GitHub: [github.com/romanshrestha20](https://github.com/romanshrestha20)
 - LinkedIn: [linkedin.com/in/romanshrr](https://www.linkedin.com/in/romanshrr/)
 - Email: [stha.roman20@outlook.com](mailto:stha.roman20@outlook.com)

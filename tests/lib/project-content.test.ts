@@ -19,8 +19,15 @@ it("respects explicit demo choices and matches legacy portfolio slugs", () => {
 
 it("repairs only the known broken URL and omits other invalid links", () => {
   expect(publicLinks({ live: "tps://www.roman-shrestha.info/", code: "javascript:alert(1)" }))
-    .toEqual({ live: "https://www.roman-shrestha.info/" });
+    .toEqual({ live: "https://romanshrestha.info.np/" });
   expect(publicLinks({ live: "tps://other.test" })).toEqual({});
+});
+
+it.each(["http://roman-shrestha.info", "https://www.roman-shrestha.info"])("migrates saved links from %s", origin => {
+  expect(publicLinks({ live: origin + "/projects/example?ref=portfolio#details", code: "https://github.com/example" }))
+    .toEqual({ live: "https://romanshrestha.info.np/projects/example?ref=portfolio#details", code: "https://github.com/example" });
+  expect(publicLinks({ live: "https://roman-shrestha.info.example.com/" }))
+    .toEqual({ live: "https://roman-shrestha.info.example.com/" });
 });
 
 const study = {
@@ -47,6 +54,12 @@ it.each(["tps://www.roman-shrestha.info/", "https://", "javascript:alert(1)", "/
   const f = form();
   f.set("liveUrl", url);
   expect(() => projectPayload(f)).toThrow();
+});
+
+it("saves a legacy portfolio link using the new origin", () => {
+  const f = form();
+  f.set("liveUrl", "https://www.roman-shrestha.info/");
+  expect(projectPayload(f).links.live).toBe("https://romanshrestha.info.np/");
 });
 
 it("rejects incomplete evidence and unregistered demos", () => {

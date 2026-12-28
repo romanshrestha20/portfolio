@@ -1,4 +1,6 @@
-export const SITE_URL = "https://www.roman-shrestha.info";
+export const SITE_URL = "https://romanshrestha.info.np";
+
+export const SITE_HOST = new URL(SITE_URL).hostname;
 
 export function absoluteUrl(path: string): string {
   if (/^https?:\/\//i.test(path)) return path;

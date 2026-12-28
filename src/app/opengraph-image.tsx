@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { SITE_HOST } from "@/lib/seo";
 import { getPortfolioSettings } from "@/lib/site-settings";
 
 export const alt = "Roman Shrestha software engineering portfolio";
@@ -21,7 +22,7 @@ export default async function OpenGraphImage() {
       </div>
       <div style={{ display: "flex", justifyContent: "space-between", fontSize: 17, color: "#afa88f" }}>
         <span>Selected product work and engineering case studies</span>
-        <span>roman-shrestha.info</span>
+        <span>{SITE_HOST}</span>
       </div>
     </div>,
     size,
