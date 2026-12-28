@@ -1,4 +1,5 @@
 import type { Project } from "@/types/project";
+import { SITE_URL } from "./seo";
 
 export const demos = {
   jobpilot: "JobPilot",
@@ -39,11 +40,24 @@ export function validProjectLink(value: string) {
   }
 }
 
+// Normalize saved CMS links from the retired domain without altering external links.
+function migratedPortfolioLink(value: string | undefined) {
+  if (!value) return undefined;
+  if (value === "tps://www.roman-shrestha.info/") return `${SITE_URL}/`;
+  if (!validProjectLink(value)) return undefined;
+  const url = new URL(value);
+  if (["roman-shrestha.info", "www.roman-shrestha.info"].includes(url.hostname)) {
+    return `${SITE_URL}${url.pathname}${url.search}${url.hash}`;
+  }
+  return value;
+}
+
 export function publicLinks(links: Project["links"]) {
-  const live = links.live === "tps://www.roman-shrestha.info/" ? "https://www.roman-shrestha.info/" : links.live;
+  const live = migratedPortfolioLink(links.live);
+  const code = migratedPortfolioLink(links.code);
   return {
-    ...(live && validProjectLink(live) && { live }),
-    ...(links.code && validProjectLink(links.code) && { code: links.code }),
+    ...(live && { live }),
+    ...(code && { code }),
   };
 }
 

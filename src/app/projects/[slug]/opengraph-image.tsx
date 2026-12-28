@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { SITE_HOST } from "@/lib/seo";
 import { getPublishedProjectBySlug } from "@/lib/projects";
 
 export const alt = "Software project case study";
@@ -25,7 +26,7 @@ export default async function ProjectOpenGraphImage({ params }: { params: Promis
       </div>
       <div style={{ display: "flex", justifyContent: "space-between", fontSize: 17, color: "#afa88f" }}>
         <span>Technical decisions / interface systems / outcomes</span>
-        <span>roman-shrestha.info</span>
+        <span>{SITE_HOST}</span>
       </div>
     </div>,
     size,

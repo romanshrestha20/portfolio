@@ -6,7 +6,7 @@ Use the section relevant to the task. The current source defines behavior. If do
 
 - Start at `src/app/page.tsx`. It loads published projects and portfolio settings on the server. Follow its component imports for the hero, projects, about, skills, contact and footer. Preserve the immediate visibility of CMS updates when changing caching.
 - Project detail pages live in `src/app/projects/[slug]/page.tsx`. Check both navigation from the homepage and direct URL access. Keep existing slugs stable.
-- Check `src/lib/seo.ts` for the canonical origin and URL helpers. The public domain is [www.roman-shrestha.info](https://www.roman-shrestha.info).
+- Check `src/lib/seo.ts` for the canonical origin and URL helpers. The public domain is [romanshrestha.info.np](https://romanshrestha.info.np).
 - Follow the component’s existing Tailwind classes and shared styles. Check both themes, mobile and desktop, and keyboard focus when changing interactions.
 
 ## Content and data

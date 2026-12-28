@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { SITE_URL } from "@/lib/seo";
 import { IBM_Plex_Serif, Space_Mono } from "next/font/google";
 import { getPortfolioSettings } from "@/lib/site-settings";
 import "../index.css";
@@ -11,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const title = `${personalDetails.name} | ${personalDetails.role}`;
   const description = personalDetails.heroIntro;
   return {
-    metadataBase: new URL("https://www.roman-shrestha.info"),
+    metadataBase: new URL(SITE_URL),
     title: { default: title, template: `%s | ${personalDetails.name}` },
     description,
     icons: {

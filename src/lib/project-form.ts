@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { demos, stages, validProjectLink } from "./project-content";
+import { demos, stages, validProjectLink, publicLinks } from "./project-content";
 
 const text = z.string().trim().min(1);
 const link = z.string().trim().refine(value => !value || validProjectLink(value), "Use a complete http:// or https:// link.");
@@ -27,7 +27,7 @@ export function projectPayload(form: FormData) {
   return {
     id: p.id, name: p.name, slug: p.slug, issue: p.issue, dek: p.dek, image: p.image,
     tags: p.tags.split(",").map(item => item.trim()).filter(Boolean),
-    links: { ...(p.liveUrl && { live: p.liveUrl }), ...(p.codeUrl && { code: p.codeUrl }) },
+    links: publicLinks({ live: p.liveUrl, code: p.codeUrl }),
     facts: [{ label: "Role", value: p.role }, { label: "Focus", value: p.focus }, { label: "Format", value: p.format }],
     case_study: {
       kicker: p.kicker, headline: p.headline,
