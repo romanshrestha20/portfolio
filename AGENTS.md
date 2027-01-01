@@ -31,6 +31,10 @@ For each proposed change, ask which requested outcome would fail without it. Inc
 | Add a preview for one project | Implement the requested interaction and keep its case-study link usable | Other demos, analytics, a new CMS editor or live AI calls |
 | Fix mobile spacing | Adjust the affected layout and check adjacent widths | New typography, animations or rewritten copy |
 
+## Permanent design quality standard
+
+For all new and changed UI, design reviews and frontend acceptance, follow [the permanent design quality standard](docs/design-quality-standard.md). Use the repository's `design-quality-standard` skill and relevant specialist roles. Prioritize task reliability, accessible responsive behavior, authentic imagery and specific truthful copy over generic templates or decorative animation. Keep Northern Signal public portfolio and Signal Control CMS; preserve truthful project evidence, existing publication boundaries and accessible navigation. This policy does not authorize unrelated redesign, new features, or a milestone transition.
+
 ## Finish
 
 - Check the diff against the request. Remove changes you introduced that serve no acceptance criterion.
